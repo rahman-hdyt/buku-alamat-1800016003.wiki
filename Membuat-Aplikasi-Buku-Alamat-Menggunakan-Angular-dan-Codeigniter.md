@@ -39,3 +39,9 @@ buka folder buku-alamat dengan menggunakan text editor, disini saya menggunakan 
 ![2 2](https://user-images.githubusercontent.com/62318109/79233413-06f17080-7e93-11ea-88c7-55b4ed58253a.JPG)
 
 komentar "// tambahan baru" adalah linescript yang sebelumnya tidak ada namun ditambahkan kedalam modul.
+2. Memasukkan komponen desain pada app.component.html
+buka file app.component.html, hapus semua code lalu tambahkan code seperti berikut :
+![2 2](https://user-images.githubusercontent.com/62318109/79234873-15408c00-7e95-11ea-87db-1c51742183ea.JPG)
+
+jika sudah refresh tampilan aplikasi di browser, jika tidak bisa lakukan ng serve ulang pada cmd.Maka tampilannya akan seperti berikut :
+![2 2](https://user-images.githubusercontent.com/62318109/79235593-01e1f080-7e96-11ea-90f5-0e5b43189f14.JPG)
