@@ -45,3 +45,14 @@ buka file app.component.html, hapus semua code lalu tambahkan code seperti berik
 
 jika sudah refresh tampilan aplikasi di browser, jika tidak bisa lakukan ng serve ulang pada cmd.Maka tampilannya akan seperti berikut :
 ![2 2](https://user-images.githubusercontent.com/62318109/79235593-01e1f080-7e96-11ea-90f5-0e5b43189f14.JPG)
+
+** Membuat Desain UI**
+Desain UI yang akan kita buat pada aplikasi buku alamat ini adalah seperti berikut :
+![2 2](https://user-images.githubusercontent.com/62318109/79236120-bc71f300-7e96-11ea-8b15-202da10495fb.JPG)
+Menu-menu yang terdapat pada aplikasi yaitu :
+
+    1. Pengguna menekan tombol Tambah Alamat untuk membuat alamat baru kemudian sistem membuka dialog yang berisi formulir 
+       data alamat.
+
+    2. Setiap daftar alamat berisi 3 menu yaitu DETAIL, EDIT, dan DELETE. Menu detail akan membuka dialog detail alamat. 
+       Menu Edit akan membuka dialog edit data. Menu delete akan membuka dialog konfirmasi penghapusan data.
