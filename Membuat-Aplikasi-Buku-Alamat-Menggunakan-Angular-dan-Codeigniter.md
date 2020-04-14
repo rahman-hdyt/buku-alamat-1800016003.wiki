@@ -64,5 +64,6 @@ Pada tahap ini kita akan menambahkan tombol tambah alamat pada aplikasi di pojok
 ![2 2](https://user-images.githubusercontent.com/62318109/79240430-f85b8700-7e9b-11ea-8baf-0e20bd8f3e3c.JPG)
 3. Tambahkan code button pada app.component.html didalam Toolbar :
 ![2 2](https://user-images.githubusercontent.com/62318109/79240591-2e990680-7e9c-11ea-9b98-604ae9ddc3a2.JPG)
+
 Sehingga tampilannya seperti berikut:
 ![2 2](https://user-images.githubusercontent.com/62318109/79240889-88013580-7e9c-11ea-9248-3209ab30cd1c.JPG)
