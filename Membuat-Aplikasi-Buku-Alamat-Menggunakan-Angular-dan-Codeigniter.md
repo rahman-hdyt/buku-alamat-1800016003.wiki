@@ -2,10 +2,10 @@
 Angular adalah AngularJS adalah open source web application framework. Ini awalnya dikembangkan tahun 2009 oleh Misko Hevery dan Adam Abrons. dan sekarang dikelola oleh Google. Sedangkan codeigniter adalah  aplikasi sumber terbuka yang berupa kerangka kerja PHP dengan model MVC untuk membangun situs web dinamis dengan menggunakan PHP. CodeIgniter memudahkan pengembang web untuk membuat aplikasi web dengan cepat dan mudah dibandingkan dengan membuatnya dari awal.
 
 ## Langkah-Langkah Membuat Aplikasi Buku Alamat
-**1. Pertama adalah melakukan instalasi angular di PC** 
+**Melakukan Instalasi Angular di PC** 
 Untuk langkah instalasi sudah dijelaskan di praktikum sebelumnya pada repositori tekweb_1800016003.
 
-**2. Membuat Project Baru Melalui Command Prompt**
+**Membuat Project Baru Melalui Command Prompt**
 
 Buka command prompt lalu masuk ke direktori yang diinginkan tempat meletakkan project, lalu masukkan perintah : ng new buku-alamat
 ![2](https://user-images.githubusercontent.com/62318109/79125055-b19c5d00-7dc7-11ea-9801-ddfa7a6ed623.JPG)
@@ -25,10 +25,17 @@ Struktur file aplikasi angular yang terbentuk adalah sebagai berikut:
     * app.module.ts file utama aplikasi untuk mengatur library-libary yang digunakan termasuk mengatur routing dan 
       component yang digunakan.
 
-**3. Memasang framework untuk desain UI**
+**Memasang framework untuk desain UI**
 
 Ada beberapa framework yang bisa digunakan, namun pada kesempatan kali ini kita menggunakan framework Material Desain (MD). Untuk memasang framework Material Desain dapat dilakukan dengan membuka CMD, buka folder lokal tempat project, lalu masukkan perintah :  ng add @angular/material.
 ![3 1](https://user-images.githubusercontent.com/62318109/79222731-46fc2780-7e82-11ea-9eb9-c09295d7fa93.JPG)
 pada saat proses installasi, MD akan memberikan pilihan tema source code. Pilih salah satu lalu tekan enter
 ![3 1](https://user-images.githubusercontent.com/62318109/79222916-9c383900-7e82-11ea-8340-bb3c231c2c11.JPG)
 Selain itu MD juga menyediakan pilihan untuk memasukkan library untuk animasi.
+
+**Menerapkan Template Pada Aplikasi**
+1. Memasukkan modul komponen Material Desain kedalam modul app.module.ts
+buka folder buku-alamat dengan menggunakan text editor, disini saya menggunakan visual studio code. Buka modul app.module.ts.Buka file app.module.ts dan import modul maerial desain seperti pada kode program berikut:
+![2 2](https://user-images.githubusercontent.com/62318109/79233413-06f17080-7e93-11ea-88c7-55b4ed58253a.JPG)
+
+komentar "// tambahan baru" adalah linescript yang sebelumnya tidak ada namun ditambahkan kedalam modul.
