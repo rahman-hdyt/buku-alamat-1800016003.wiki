@@ -57,6 +57,7 @@ Menu-menu yang terdapat pada aplikasi yaitu :
     2. Setiap daftar alamat berisi 3 menu yaitu DETAIL, EDIT, dan DELETE. Menu detail akan membuka dialog detail alamat. 
        Menu Edit akan membuka dialog edit data. Menu delete akan membuka dialog konfirmasi penghapusan data.
 **Membuat Toolbar**
+
 Pada tahap ini kita akan menambahkan tombol tambah alamat pada aplikasi di pojok kanan atas, caranya sebagai berikut.
 1. Tambahkan code CSS pada file app.component.css yang sebelumnya kosong dengan code seperti berikut :
  ![2 2](https://user-images.githubusercontent.com/62318109/79239879-4459fc00-7e9b-11ea-946e-47f47bd6eb6e.JPG)
@@ -67,3 +68,10 @@ Pada tahap ini kita akan menambahkan tombol tambah alamat pada aplikasi di pojok
 
 Sehingga tampilannya seperti berikut:
 ![2 2](https://user-images.githubusercontent.com/62318109/79240889-88013580-7e9c-11ea-9248-3209ab30cd1c.JPG)
+
+**Membuat Card Daftar Alamat**
+Card alamat adalah sub-menu pada list untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button. Caranya sebagai berikut :
+1. Memasukkan komponen Card, List, dan Icon kedalam app.module.ts
+![2 2](https://user-images.githubusercontent.com/62318109/79437586-95353600-7ffc-11ea-9d2c-3a045e6e102d.JPG)
+
+
