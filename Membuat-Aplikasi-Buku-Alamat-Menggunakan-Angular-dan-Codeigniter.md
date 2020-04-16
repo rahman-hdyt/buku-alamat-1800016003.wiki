@@ -46,7 +46,8 @@ buka file app.component.html, hapus semua code lalu tambahkan code seperti berik
 jika sudah refresh tampilan aplikasi di browser, jika tidak bisa lakukan ng serve ulang pada cmd.Maka tampilannya akan seperti berikut :
 ![2 2](https://user-images.githubusercontent.com/62318109/79235593-01e1f080-7e96-11ea-90f5-0e5b43189f14.JPG)
 
-** Membuat Desain UI**
+**Membuat Desain UI**
+
 Desain UI yang akan kita buat pada aplikasi buku alamat ini adalah seperti berikut :
 ![2 2](https://user-images.githubusercontent.com/62318109/79236120-bc71f300-7e96-11ea-8b15-202da10495fb.JPG)
 Menu-menu yang terdapat pada aplikasi yaitu :
@@ -68,10 +69,76 @@ Pada tahap ini kita akan menambahkan tombol tambah alamat pada aplikasi di pojok
 
 Sehingga tampilannya seperti berikut:
 ![2 2](https://user-images.githubusercontent.com/62318109/79240889-88013580-7e9c-11ea-9248-3209ab30cd1c.JPG)
-
 **Membuat Card Daftar Alamat**
+
 Card alamat adalah sub-menu pada list untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button. Caranya sebagai berikut :
 1. Memasukkan komponen Card, List, dan Icon kedalam app.module.ts
 ![2 2](https://user-images.githubusercontent.com/62318109/79437586-95353600-7ffc-11ea-9d2c-3a045e6e102d.JPG)
+2. Membuat Desain Card 
+Buka file app.component.html tambahkan code berikut:
+![2 2](https://user-images.githubusercontent.com/62318109/79460337-e0f8d700-801e-11ea-91ea-431c72b1fcd2.JPG)
+
+Sehingga Hasilnya sepeti berikut:
+![2 2](https://user-images.githubusercontent.com/62318109/79460441-0ab1fe00-801f-11ea-95a3-07e4c90bb0e0.JPG)
+
+Untuk gambar avatar sendiri bisa didownload lalu letakkan pada "..src/assets" dengan ekstensi .png
+3.Terkahir tambahkan css pada app.component.css. CSS ".container" akan membuat tampilan card memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah.
+
+![2 2](https://user-images.githubusercontent.com/62318109/79461331-3a153a80-8020-11ea-92ed-b08da9ead5cc.JPG)
+
+Sehingga tampilannya seperti berikut :
+![2 2](https://user-images.githubusercontent.com/62318109/79461508-747ed780-8020-11ea-889c-ac6fe89aa92f.JPG)
+
+**Membuat List Menu**
+
+List menu merupakan  komponen Material Desain untuk menampilkan daftar menu. Untuk daftar menu yang akan ditampilkan pada aplikasi buku alamat ini adalah DETAIL, DELETE, EDIT. caranya sebagai berikut : 
+1. Pada app.module.ts tambahkan code berikut : 
+
+![2 2](https://user-images.githubusercontent.com/62318109/79462332-890f9f80-8021-11ea-8378-251fd9c94685.JPG)
+
+2. Pada app.component.htmltambahkan code berikut : 
+![2 2](https://user-images.githubusercontent.com/62318109/79463799-7e560a00-8023-11ea-8414-2adbcb34e4ea.JPG)
+
+Maka tampilannya sebagai berikut : 
+![2 2](https://user-images.githubusercontent.com/62318109/79464100-dd1b8380-8023-11ea-8686-452f41390654.JPG)
+
+**Dialog Penambahan Alamat**
+Aplikasi ini menggunakan MatDialog untuk menambahkan data baru.  Caranya sebagai berikut :
+1. Tambahkan code berikut pada app.module.ts : 
+![2 2](https://user-images.githubusercontent.com/62318109/79465943-279dff80-8026-11ea-85b0-93bf3b8d2020.JPG)
+
+_Problem: jangan lupa untuk selalu menambahkan variabel Mat pada imports sesuai import yang dimasukkan jika tidak akan terjadi error seperti dibawah_ : 
+
+![2 2](https://user-images.githubusercontent.com/62318109/79465567-b3fbf280-8025-11ea-8378-2e9950b37cee.JPG)
+2. Kemudian buatlah Component baru untuk membuat desain dialog. Buka cmd baru, masuk ke folder buku-alamat, lalu tuliskan code berikut : 
+![2 2](https://user-images.githubusercontent.com/62318109/79467618-28379580-8028-11ea-8bfa-492003c35e53.JPG)
+
+Maka akan terbentuk 4 file baru, secara otomatis sistem Angular juga menambahkan kode baru pada app.module.ts. Kode baru tersebut adalah declarations :
+![2 2](https://user-images.githubusercontent.com/62318109/79467871-78165c80-8028-11ea-863f-fa43cb9d8333.JPG)
+Karena komponen baru tersebut akan ditampilkan sebagai Dialog maka kita perlu menambahkan komponen tersebut pada atribut EntryComponents yang ada pada app.module.ts. : 
+
+![2 2](https://user-images.githubusercontent.com/62318109/79469033-df80dc00-8029-11ea-86b7-7cbbecef5936.JPG)
+
+_Problem : jangan lupa untuk menambahkan tanda koma sebagai pemisah antara atribut, jika tidak maka akan error_
+![2 2](https://user-images.githubusercontent.com/62318109/79468849-a5afd580-8029-11ea-93c5-0ba35546f299.JPG)
+
+3. Membuat desain HTML tambahkan alamat baru. Pada file tambah-alamat/tambah-alamat.component.html masukkan code berikut:
+![2 2](https://user-images.githubusercontent.com/62318109/79469342-3edeec00-802a-11ea-88de-31df1c4e8daf.JPG)
+
+Tambahkan perintah untuk menampilkan dialog. Caranya tambahkan kode berikut pada file app.component.ts. : 
+![2 2](https://user-images.githubusercontent.com/62318109/79469951-025fc000-802b-11ea-9a62-2396c54cfbe1.JPG)
+Perintah tersebut memanggil halaman TambahAlamatComponent untuk ditampilkan dalam dialog.
+
+Menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. Tombol tersebut digunakan untuk memanggil fungsi buatAlamat(). Tambahkan perintah (click)="tambahAlamat()" pada file app.component.html.
+![2 2](https://user-images.githubusercontent.com/62318109/79470255-64b8c080-802b-11ea-93af-a21abce598b4.JPG)
+
+Maka hasilnya sebagai berikut : 
+![2 2](https://user-images.githubusercontent.com/62318109/79470384-84e87f80-802b-11ea-86e0-771f5f7aadca.JPG)
+
+
+
+
+
+
 
 
