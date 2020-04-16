@@ -103,8 +103,10 @@ Maka tampilannya sebagai berikut :
 ![2 2](https://user-images.githubusercontent.com/62318109/79464100-dd1b8380-8023-11ea-8686-452f41390654.JPG)
 
 **Dialog Penambahan Alamat**
-Aplikasi ini menggunakan MatDialog untuk menambahkan data baru.  Caranya sebagai berikut :
+
+Aplikasi ini menggunakan MatDialog untuk menambahkan data baru.  Caranya sebagai berikut : 
 1. Tambahkan code berikut pada app.module.ts : 
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79465943-279dff80-8026-11ea-85b0-93bf3b8d2020.JPG)
 
 _Problem: jangan lupa untuk selalu menambahkan variabel Mat pada imports sesuai import yang dimasukkan jika tidak akan terjadi error seperti dibawah_ : 
@@ -114,7 +116,9 @@ _Problem: jangan lupa untuk selalu menambahkan variabel Mat pada imports sesuai 
 ![2 2](https://user-images.githubusercontent.com/62318109/79467618-28379580-8028-11ea-8bfa-492003c35e53.JPG)
 
 Maka akan terbentuk 4 file baru, secara otomatis sistem Angular juga menambahkan kode baru pada app.module.ts. Kode baru tersebut adalah declarations :
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79467871-78165c80-8028-11ea-863f-fa43cb9d8333.JPG)
+
 Karena komponen baru tersebut akan ditampilkan sebagai Dialog maka kita perlu menambahkan komponen tersebut pada atribut EntryComponents yang ada pada app.module.ts. : 
 
 ![2 2](https://user-images.githubusercontent.com/62318109/79469033-df80dc00-8029-11ea-86b7-7cbbecef5936.JPG)
@@ -127,9 +131,11 @@ _Problem : jangan lupa untuk menambahkan tanda koma sebagai pemisah antara atrib
 
 Tambahkan perintah untuk menampilkan dialog. Caranya tambahkan kode berikut pada file app.component.ts. : 
 ![2 2](https://user-images.githubusercontent.com/62318109/79469951-025fc000-802b-11ea-9a62-2396c54cfbe1.JPG)
+
 Perintah tersebut memanggil halaman TambahAlamatComponent untuk ditampilkan dalam dialog.
 
 Menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. Tombol tersebut digunakan untuk memanggil fungsi buatAlamat(). Tambahkan perintah (click)="tambahAlamat()" pada file app.component.html.
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79470255-64b8c080-802b-11ea-93af-a21abce598b4.JPG)
 
 Maka hasilnya sebagai berikut : 
