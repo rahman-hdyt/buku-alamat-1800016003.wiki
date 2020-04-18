@@ -141,6 +141,55 @@ Menambahkan trigger pada tombol TAMBAH ALAMAT yang ada pada Toolbar. Tombol ters
 Maka hasilnya sebagai berikut : 
 ![2 2](https://user-images.githubusercontent.com/62318109/79470384-84e87f80-802b-11ea-86e0-771f5f7aadca.JPG)
 
+**Dialog Detail Alamat**
+
+Selanjutnya adalah membuat dialog detail alamat yang berisikan informasi yang lebih detail dari setiap alamat yang ditambahkan. Untuk langkah-langkahnya sebagai berikut :
+1. Membuat komponen baru yaitu detail-alamat. Buka cmd, masuk ke folder project, lalu jalankan perintah "_ ng generate component detail-alamat_".
+![2 2](https://user-images.githubusercontent.com/62318109/79638975-d5d6b000-81b2-11ea-8184-c628e11fec5f.JPG)
+
+2. Buka file detail-alamat.component.html, hapus semua code lalu tambahkan code berikut : 
+
+![2 2](https://user-images.githubusercontent.com/62318109/79639052-47aef980-81b3-11ea-9d8d-668080458673.JPG)
+
+3. Tambahkan komponent DetailAlamatComponent pada app.component.ts dan juga fungsi untu membuka dialog : 
+![2 2](https://user-images.githubusercontent.com/62318109/79639156-00753880-81b4-11ea-94b9-f0c556ffdd13.JPG)
+
+4. Tambahkan DetailAlamatComponent pada EntryComponent pada app.module.ts : 
+![2 2](https://user-images.githubusercontent.com/62318109/79639227-93ae6e00-81b4-11ea-88e6-840544309abe.JPG)
+
+5. Terakhir buka app.component.html, dan tambahkan code (click)="detailAlamat()" untuk memanggil fungsi detail alamat : 
+![2 2](https://user-images.githubusercontent.com/62318109/79639273-06b7e480-81b5-11ea-8267-545a49504c80.JPG)
+
+6. Tampila dialog detail alamat : 
+![2 2](https://user-images.githubusercontent.com/62318109/79639389-c4db6e00-81b5-11ea-8084-9fb37076eb18.JPG)
+
+
+**Membuat Dialog Konfirmasi Hapus Data**
+Konfirmasi hapus data perlu dibuat dengan tujuan menanyakan dan memastikan pengguna bahwa akan menghapus data yang tepat. Untuk langkah-langkahnya sebagai berikut : 
+1. Membuat komponen baru yaitu dialog-konfirmasi. Buka cmd, masuk ke folder project, lalu jalankan perintah "_ ng g c dialog-konfirmasi_".
+![2 2](https://user-images.githubusercontent.com/62318109/79639445-12f07180-81b6-11ea-9f9f-ad9ca8f9b5ae.JPG)
+
+2. Tambahkan DialogKonfirmasiComponent pada EntryComponent di app.module.ts
+![2 2](https://user-images.githubusercontent.com/62318109/79639493-66fb5600-81b6-11ea-8e6e-3d677a4ce72c.JPG)
+
+3. Tambahkan import DialogKonfirmasiComponent pada app.component.ts dan juga fungsi untuk menampilkan dialog : 
+![2 2](https://user-images.githubusercontent.com/62318109/79639578-ebe66f80-81b6-11ea-9d8e-1da295687d8b.JPG)
+
+4.  Hapus semua code, lalu Tambahkan kode HTML pada file dialog-konfirmasi.component.html.
+
+![2 2](https://user-images.githubusercontent.com/62318109/79640176-551bb200-81ba-11ea-9663-afd392393e72.JPG)
+
+5. Tambahkan fungsi konfirmasi() pada dialog-konfirmasi.component.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+![2 2](https://user-images.githubusercontent.com/62318109/79640259-c6f3fb80-81ba-11ea-9bbd-270813db3e26.JPG)
+
+_Problem : Berikan code tambahan pada fungsi konfirmasi di dialog-konfirmasi.component.ts yaitu "public dialogRef:MatDialogRef<DialogKonfirmasiComponent>" jika tidak akan terjadi error _
+
+![2 2](https://user-images.githubusercontent.com/62318109/79640348-57cad700-81bb-11ea-976c-5ef766b55df1.JPG)
+
+
+
+ 
+
 
 
 
