@@ -165,11 +165,13 @@ Selanjutnya adalah membuat dialog detail alamat yang berisikan informasi yang le
 
 
 **Membuat Dialog Konfirmasi Hapus Data**
+
 Konfirmasi hapus data perlu dibuat dengan tujuan menanyakan dan memastikan pengguna bahwa akan menghapus data yang tepat. Untuk langkah-langkahnya sebagai berikut : 
 1. Membuat komponen baru yaitu dialog-konfirmasi. Buka cmd, masuk ke folder project, lalu jalankan perintah "_ ng g c dialog-konfirmasi_".
 ![2 2](https://user-images.githubusercontent.com/62318109/79639445-12f07180-81b6-11ea-9f9f-ad9ca8f9b5ae.JPG)
 
 2. Tambahkan DialogKonfirmasiComponent pada EntryComponent di app.module.ts
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79639493-66fb5600-81b6-11ea-8e6e-3d677a4ce72c.JPG)
 
 3. Tambahkan import DialogKonfirmasiComponent pada app.component.ts dan juga fungsi untuk menampilkan dialog : 
@@ -180,9 +182,10 @@ Konfirmasi hapus data perlu dibuat dengan tujuan menanyakan dan memastikan pengg
 ![2 2](https://user-images.githubusercontent.com/62318109/79640176-551bb200-81ba-11ea-9663-afd392393e72.JPG)
 
 5. Tambahkan fungsi konfirmasi() pada dialog-konfirmasi.component.ts untuk memberikan nilai true saat pengguna menekan tombol Ya, Hapus!.
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79640259-c6f3fb80-81ba-11ea-9bbd-270813db3e26.JPG)
 
-_Problem : Berikan code tambahan pada fungsi konfirmasi di dialog-konfirmasi.component.ts yaitu "public dialogRef:MatDialogRef<DialogKonfirmasiComponent>" jika tidak akan terjadi error _
+_Problem : Berikan code tambahan pada fungsi konfirmasi di dialog-konfirmasi.component.ts yaitu "public dialogRef:MatDialogRef<DialogKonfirmasiComponent>" jika tidak akan terjadi error_
 
 ![2 2](https://user-images.githubusercontent.com/62318109/79640348-57cad700-81bb-11ea-976c-5ef766b55df1.JPG)
 
