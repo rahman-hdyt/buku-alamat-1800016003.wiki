@@ -284,7 +284,8 @@ Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu 
 1. buka file app.component.ts, lalu tambahkan fungsi buatAlamat() seperti berikut 
 ![2 2](https://user-images.githubusercontent.com/62318109/79759503-f59fdc80-8348-11ea-9ad5-4e257d5d7cb8.JPG)
 
-**Menampilkan Data** 
+**Menampilkan Data**
+ 
 Tahap ini kita akan menampilkan detail data yang tersimpan. Langkah-langkahnya sebagai berikut : 
 1. sesuaiakan trigger pada tombol yang membuka dialog detail data pada file app.component.html
 ![2 2](https://user-images.githubusercontent.com/62318109/79759779-5202fc00-8349-11ea-973a-2773245301f4.JPG)
@@ -301,6 +302,40 @@ Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
 ![2 2](https://user-images.githubusercontent.com/62318109/79760414-35b38f00-834a-11ea-83dd-1ece48b60f27.JPG)
 
 {{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+**Memperbarui Data**
+
+Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts. Langkah-langkahknya sebagai berikut : 
+1. Buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+![2 2](https://user-images.githubusercontent.com/62318109/79761519-c63e9f00-834b-11ea-8577-0f7d6d3d9266.JPG)
+
+2. Update code pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79761687-f8e89780-834b-11ea-9ffb-bee001cc8e18.JPG)
+
+3. Update code pada tambah-alamat.component.ts menjadi seperti berikut 
+![2 2](https://user-images.githubusercontent.com/62318109/79761821-26354580-834c-11ea-81cd-40ed55df8dcd.JPG)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada
+
+4. Update code pada app.component.ts menjadi seperti berikut  
+![2 2](https://user-images.githubusercontent.com/62318109/79762030-64cb0000-834c-11ea-8301-849051fef75a.JPG)
+
+Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsu tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. 
+
+**Menghapus Data**
+
+Agar data bisa terhapus sepenuhnya dari database, langkah-lagkahnya sebagai berikut : 
+1. modifikasi code pada app.component.ts. Tambahkan fungsi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79762297-c8edc400-834c-11ea-9100-6df93836370f.JPG)
+
+**Mendistribusikan Aplikasi ke Website**
+Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Buka cmd lalu jalankan perintah _ng build --base-href ./_. Perintah tersebut akan menciptakan folder dist pada proyek Angular.
+![2 2](https://user-images.githubusercontent.com/62318109/79762771-5cbf9000-834d-11ea-8691-a2d3274aa335.JPG)
+
+File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan di berbagai lingkungan misalnya web, ekstensi Chrome, aplikasi desktop, maupun aplikasi mobile. Pindahkan isi folder tersebut pada folder htdocs pada Xampp. Pastikan nama folder pada htdocs adalah buku-alamat. Akses melalui browser dengan alamat localhost/buku-alamat.
+
+Maka hasil akhirnya seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79762894-87114d80-834d-11ea-98a6-6daa7510d1a6.JPG)
 
 
 
