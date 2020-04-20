@@ -190,9 +190,11 @@ _Problem : Berikan code tambahan pada fungsi konfirmasi di dialog-konfirmasi.com
 ![2 2](https://user-images.githubusercontent.com/62318109/79640348-57cad700-81bb-11ea-976c-5ef766b55df1.JPG)
 
 **Membuat Dialog Edit Data**
+
 Dialog edit data dibuat untuk mengubah data yang telah diinputkan sebelumnya jika terjadi kesalahan. Kita akan membuat database sederhana yang tersedia pada server. Angular menyediakan modul agar aplikasi dapat berkomunikasi dengan server melalui HTTP. Kali ini kita akan membuat koneksi sederhana antara aplikasi Angular dengan server yang akan kita buat menggunakan PHP. 
 
 **Membuat API menggunakan Codeigniter**
+
 API (Application Programming Interface) adalah media yang digunakan untuk komunikasi antara aplikasi Angular dengan database. Untuk itu pada tahap ini kita memerlukan aplikasi xampp. install terlebih dahulu xampp pada perangkat.
 Selain xampp kita juga akan menggunakan Framework PHP yaitu Codeigniter, Unduh dan install Codeigniter dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
 ![2 2](https://user-images.githubusercontent.com/62318109/79753128-a1dcc580-833f-11ea-8323-4431e4c61c90.JPG)
@@ -202,6 +204,7 @@ Langkah selanjutnya adalah mengatur koneksi HTTP angular. Kita akan membuat peng
 ![2 2](https://user-images.githubusercontent.com/62318109/79753369-039d2f80-8340-11ea-881f-6a7a60e63913.JPG)
 
 2.  Membuat api.service.ts. Buka cmd, masuk ke folder project lalu jalankan perintah berikut _ ng g service api_
+
 ![2 2](https://user-images.githubusercontent.com/62318109/79753934-efa5fd80-8340-11ea-92d7-dbcdd913ed53.JPG)
 
 3. Buka api.service.ts lalu tambahkan code dan fungsi berikut : 
@@ -219,6 +222,7 @@ _Problem: jika terjadi error pada saat merefresh halaman browser, mungkin xampp 
 ![2](https://user-images.githubusercontent.com/62318109/79755211-f33a8400-8342-11ea-83e8-51e531543a5f.JPG)
 
 **Menyediakan Database Pada Server**
+
 Langkahnya sebagai berikut : 
 1.  Buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.
 ![2 2](https://user-images.githubusercontent.com/62318109/79755638-a5724b80-8343-11ea-96ca-e5275630ec52.JPG)
@@ -248,6 +252,58 @@ Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar ala
 
 5. Sehingga tampilan data pada halaman aplikasi sebagai berikut 
 ![2 2](https://user-images.githubusercontent.com/62318109/79757518-65609800-8346-11ea-94d6-f31e6d06c977.JPG)
+
+**Menambahkan Data Baru**
+
+Langkah-langkahnya sebagai berikut : 
+1.  buka api.service.ts lalu update code seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79758052-12d3ab80-8347-11ea-8b6c-8f8e92aa3306.JPG)
+
+Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
+
+2. Buka file tambah-alamat.component.ts. lalu update code menjadi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79758561-bfae2880-8347-11ea-956f-e21aee4863f0.JPG)
+
+ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server. MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi oleh pengguna.
+
+3. Buka tambah-alamat.component.html, lalu update codenya menjadi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79758831-19aeee00-8348-11ea-8a63-43b33890bd99.JPG)
+
+Pada contoh ini, kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yakni menggunakan FormBuilder tapi hal itu akan kita gunakan untuk mengelola data dalam bentuk file (akan dibahas dalam cookbook lainnya).
+
+Trigger penyimpanan diletakkan pada tombol pada saat di klik yakni dengan menjalankan fungsi simpan(data).
+
+4. Buka app.module.ts. lalu update codenya menjadi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79759136-80cca280-8348-11ea-9d5e-6cb8760da915.JPG)
+
+**Membuat List Daftar Alamat Otomatis Diperbarui**
+
+Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true);. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis langkahnya sebagai berikut :
+1. buka file app.component.ts, lalu tambahkan fungsi buatAlamat() seperti berikut 
+![2 2](https://user-images.githubusercontent.com/62318109/79759503-f59fdc80-8348-11ea-9ad5-4e257d5d7cb8.JPG)
+
+**Menampilkan Data** 
+Tahap ini kita akan menampilkan detail data yang tersimpan. Langkah-langkahnya sebagai berikut : 
+1. sesuaiakan trigger pada tombol yang membuka dialog detail data pada file app.component.html
+![2 2](https://user-images.githubusercontent.com/62318109/79759779-5202fc00-8349-11ea-973a-2773245301f4.JPG)
+
+2. Buka app.component.ts lalu tambahkan fungsi berikut kedalam _export class AppComponent_
+![2 2](https://user-images.githubusercontent.com/62318109/79760032-a7d7a400-8349-11ea-8ea9-45a2e83655b4.JPG)
+
+3. Buka detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79760180-e53c3180-8349-11ea-9c51-3e4e1499476b.JPG)
+
+Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
+
+4.  Buka detail-alamat.component.html lalu update codenya menjadi seperti berikut 
+![2 2](https://user-images.githubusercontent.com/62318109/79760414-35b38f00-834a-11ea-83dd-1ece48b60f27.JPG)
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+
+
 
 
 
