@@ -189,6 +189,68 @@ _Problem : Berikan code tambahan pada fungsi konfirmasi di dialog-konfirmasi.com
 
 ![2 2](https://user-images.githubusercontent.com/62318109/79640348-57cad700-81bb-11ea-976c-5ef766b55df1.JPG)
 
+**Membuat Dialog Edit Data**
+Dialog edit data dibuat untuk mengubah data yang telah diinputkan sebelumnya jika terjadi kesalahan. Kita akan membuat database sederhana yang tersedia pada server. Angular menyediakan modul agar aplikasi dapat berkomunikasi dengan server melalui HTTP. Kali ini kita akan membuat koneksi sederhana antara aplikasi Angular dengan server yang akan kita buat menggunakan PHP. 
+
+**Membuat API menggunakan Codeigniter**
+API (Application Programming Interface) adalah media yang digunakan untuk komunikasi antara aplikasi Angular dengan database. Untuk itu pada tahap ini kita memerlukan aplikasi xampp. install terlebih dahulu xampp pada perangkat.
+Selain xampp kita juga akan menggunakan Framework PHP yaitu Codeigniter, Unduh dan install Codeigniter dari repositori github https://github.com/faridsurya/restapi_codeigniter3. Ekstraksi file aplikasi dan pindahkan pada folder htdocs pada XAMPP. Ubah nama folder menjadi rest-api.
+![2 2](https://user-images.githubusercontent.com/62318109/79753128-a1dcc580-833f-11ea-8323-4431e4c61c90.JPG)
+
+Langkah selanjutnya adalah mengatur koneksi HTTP angular. Kita akan membuat pengaturan pada aplikasi Angular agar terhubung dengan API Codeigniter. langkahnya sebagai berikut :
+1. Memasang modul HTTP pada app.module.ts
+![2 2](https://user-images.githubusercontent.com/62318109/79753369-039d2f80-8340-11ea-881f-6a7a60e63913.JPG)
+
+2.  Membuat api.service.ts. Buka cmd, masuk ke folder project lalu jalankan perintah berikut _ ng g service api_
+![2 2](https://user-images.githubusercontent.com/62318109/79753934-efa5fd80-8340-11ea-92d7-dbcdd913ed53.JPG)
+
+3. Buka api.service.ts lalu tambahkan code dan fungsi berikut : 
+![2 2](https://user-images.githubusercontent.com/62318109/79754315-8a9ed780-8341-11ea-9cfd-58c654af8ee3.JPG)
+
+4.  Memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts.
+![2 2](https://user-images.githubusercontent.com/62318109/79754527-e5d0ca00-8341-11ea-9bb4-f3bd56bea2f6.JPG)
+
+5. Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+
+6. Jalankan localhost:4200 pada browser, lalu periksa halaman console masuk ke menu network. refresh kembali halaman pada browser, perhatikan pada status. Jika bernilai "OK' maka rest-api sudah berjalan.
+![1](https://user-images.githubusercontent.com/62318109/79755345-2aa93080-8343-11ea-926c-eea2f8dbce3f.JPG)
+
+_Problem: jika terjadi error pada saat merefresh halaman browser, mungkin xampp belum dijalankan_
+![2](https://user-images.githubusercontent.com/62318109/79755211-f33a8400-8342-11ea-83e8-51e531543a5f.JPG)
+
+**Menyediakan Database Pada Server**
+Langkahnya sebagai berikut : 
+1.  Buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.
+![2 2](https://user-images.githubusercontent.com/62318109/79755638-a5724b80-8343-11ea-96ca-e5275630ec52.JPG)
+
+2. Inputkan 1 data sample sebagai berikut
+![2 2](https://user-images.githubusercontent.com/62318109/79755820-e4080600-8343-11ea-8edf-aa5816cc9387.JPG)
+
+3. Menyediakan data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php,  isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat
+![2 2](https://user-images.githubusercontent.com/62318109/79756201-7c05ef80-8344-11ea-95d6-1c3898e8265a.JPG)
+
+4.  Buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+![2 2](https://user-images.githubusercontent.com/62318109/79756393-c2f3e500-8344-11ea-8aa3-0b49cffcae03.JPG)
+
+**Menampilkan Data pada Aplikasi Angular**
+Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular. Langkahnya sebagai berikut
+1. Buka api.service.ts, lalu tambahkan code berikut 
+![2 2](https://user-images.githubusercontent.com/62318109/79756675-2f6ee400-8345-11ea-8de5-886347a077c0.JPG)
+
+2. Tambahkan juga code berikut pada app.component.ts.
+![2 2](https://user-images.githubusercontent.com/62318109/79756806-6644fa00-8345-11ea-9fb4-9fae1bf7bbe9.JPG)
+
+3. Buka browser, jalankan aplikasi buku-alamat lalu periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+![2 2](https://user-images.githubusercontent.com/62318109/79757192-f125f480-8345-11ea-8d20-d9317e36e7b7.JPG)
+
+4. Update code pada file app.component.html 
+![2 2](https://user-images.githubusercontent.com/62318109/79757364-34806300-8346-11ea-955b-8874cdd908be.JPG)
+
+5. Sehingga tampilan data pada halaman aplikasi sebagai berikut 
+![2 2](https://user-images.githubusercontent.com/62318109/79757518-65609800-8346-11ea-94d6-f31e6d06c977.JPG)
+
+
+
 
 
  
