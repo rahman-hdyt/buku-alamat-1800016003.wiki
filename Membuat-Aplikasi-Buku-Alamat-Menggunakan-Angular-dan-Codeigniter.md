@@ -336,6 +336,19 @@ File-file di atas merupakan file hasil deployment Angular yang dapat dijalankan 
 
 Maka hasil akhirnya seperti berikut
 ![2 2](https://user-images.githubusercontent.com/62318109/79762894-87114d80-834d-11ea-98a6-6daa7510d1a6.JPG)
+![1](https://user-images.githubusercontent.com/62318109/79764191-3d296700-834f-11ea-92b9-937f2e2dab5e.JPG)
+![2 2](https://user-images.githubusercontent.com/62318109/79764194-3f8bc100-834f-11ea-8756-825939f9d924.JPG)
+![3](https://user-images.githubusercontent.com/62318109/79764203-4286b180-834f-11ea-8a41-4e7f15374487.JPG)
+![4](https://user-images.githubusercontent.com/62318109/79764212-44e90b80-834f-11ea-9f18-f94112dac300.JPG)
+
+**Tentang Penulis**
+Nama: Rahman Hidayat
+NIM: 1800016003
+Prodi : Sistem Informasi
+
+![IMG_9724](https://user-images.githubusercontent.com/62318109/79764755-fb4cf080-834f-11ea-879b-f867e3a83aa4.JPG)
+
+
 
 
 
