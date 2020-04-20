@@ -342,8 +342,11 @@ Maka hasil akhirnya seperti berikut
 ![4](https://user-images.githubusercontent.com/62318109/79764212-44e90b80-834f-11ea-9f18-f94112dac300.JPG)
 
 **Tentang Penulis**
+
 Nama: Rahman Hidayat
+
 NIM: 1800016003
+
 Prodi : Sistem Informasi
 
 ![IMG_9724](https://user-images.githubusercontent.com/62318109/79764755-fb4cf080-834f-11ea-879b-f867e3a83aa4.JPG)
